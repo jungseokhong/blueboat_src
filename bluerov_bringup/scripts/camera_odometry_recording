@@ -1,0 +1,2 @@
+ rosbag record /tf /tf_static /usb_cam/camera_info /usb_cam/image_raw /odometry/differential
+

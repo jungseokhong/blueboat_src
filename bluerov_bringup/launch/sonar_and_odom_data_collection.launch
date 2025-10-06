@@ -1,0 +1,54 @@
+<?xml version="1.0"?>
+
+<launch>
+
+	<arg name="playback" default="false"/>
+	<arg name="node_start_delay" default="10.0" />
+
+	<rosparam command="load" file="$(find bluerov_bringup)/params/vehicle_config.yaml" />
+	<node pkg="se_sam" type="create_path.py" name="create_path" output="screen" />
+
+	<!-- initialize all hardware drivers -->
+
+	<group unless="$(arg playback)">
+		<!-- multibeam sonars -->
+		<!-- horizontal sonar -->
+		<node name="oculus_node" pkg="sonar_oculus" type="sonar_oculus_node" output="screen" respawn="true" respawn_delay="5" ns="sonar_horizontal"/>
+
+
+		<!-- vertical sonar -->
+		<!-- <node name="oculus_node" pkg="sonar_oculus" type="sonar_oculus_node" output="screen" respawn="true" respawn_delay="5" ns="sonar_vertical"/> -->
+
+
+	<!-- doppler velocity log -->
+	<!--include file="$(find dvl_pathfinder)/launch/pathfinder.launch"/-->
+
+</group>
+
+<!-- <node name="oculus_viewer" pkg="sonar_oculus" type="oculus_viewer.py" output="screen" ns="sonar_vertical">
+	<remap from="/sonar/ping" to="/sonar_vertical/oculus_node/ping" />
+	<remap from="/sonar/image" to="/sonar_vertical/oculus_viewer/image" />
+</node> -->
+
+<node name="oculus_viewer" pkg="sonar_oculus" type="oculus_viewer.py" output="screen" ns="sonar_horizontal">
+	<remap from="/sonar/ping" to="/sonar_horizontal/oculus_node/ping" />
+	<remap from="/sonar/image" to="/sonar_horizontal/oculus_viewer/image" />
+</node>
+
+<!-- horizontal sonar -->
+<node name="oculus_ranger" pkg="sonar_oculus" type="oculus_ranger.py" output="screen" ns="sonar_horizontal">
+	<remap from="/sonar/ping" to="/sonar_horizontal/oculus_node/ping" />
+	<remap from="/sonar/cloud" to="/sonar_horizontal/oculus_ranger/cloud" />
+</node>
+
+<!-- vertical sonar -->
+<!-- <node name="oculus_ranger" pkg="sonar_oculus" type="oculus_ranger.py" output="screen" ns="sonar_vertical">
+<remap from="/sonar/ping" to="/sonar_vertical/oculus_node/ping" />
+<remap from="/sonar/cloud" to="/sonar_vertical/oculus_ranger/cloud" />
+</node> -->
+
+<!-- ros utilities -->
+<node pkg="rqt_reconfigure" type="rqt_reconfigure" name="rqt_reconfigure"/>
+<!--node pkg="rqt_graph" type="rqt_graph" name="rqt_graph"/-->
+
+</launch>

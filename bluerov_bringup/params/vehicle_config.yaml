@@ -1,0 +1,38 @@
+# Environment configuration
+environment:
+  sound_speed: 1500   # (nominal) m/s
+  salinity: 0         # (nominal) ppm, 0 = freshwater, 35=saltwater
+
+# Vehicle hardware configuration
+sonar_sequencer:
+  rate_hz: 18
+sonar_horizontal:
+  model: "m750d"
+  oculus_node:
+    ip_address: "192.168.2.5"
+    frame: "sonar_horizontal"
+    trigger_mode: 0    # 0: asynchronous, 1: fire on command
+    rate_hz: 10         # Hz, only applicable in asynchronous trigger mode
+    frequency_mode: 2  # 0: dev/not used, 1: ~750khz, 2: ~1.2Mhz
+    range: 6           # m, limited to 120m in mode 1, and 40m in mode 2
+    gain: 20           # %
+  oculus_ranger:
+    threshold: 90      # intensity threshold
+    gate_low: 0.2
+    gate_high: 20
+    config_path: 'cfg/oculus-m1200d.json' # path relative to sonar_oculus package
+sonar_vertical:
+  model: "m1200d"
+  oculus_node:
+    ip_address: "192.168.2.5"
+    frame: "sonar_vertical"
+    trigger_mode: 0    # 0: asynchronous, 1: fire on command
+    rate_hz: 10         # Hz, only applicable in asynchronous trigger mode
+    frequency_mode: 2  # 0: dev/not used, 1: ~1.2MHz, 2: ~2.1Mhz
+    range: 5           # m, limited to 120m in mode 1, and 40m in mode 2
+    gain: 20           # %
+  oculus_ranger:
+    threshold: 90      # intensity threshold
+    gate_low: 0.2
+    gate_high: 20
+    config_path: 'cfg/oculus-m1200d.json' # path relative to sonar_oculus package
